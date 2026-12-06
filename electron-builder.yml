@@ -1,0 +1,48 @@
+appId: com.visionary.desktop
+productName: Visionary
+copyright: Visionary
+directories:
+  output: release
+  buildResources: build
+
+# Everything the app needs at run time. Icons are referenced from main as ../../resources/icons.
+files:
+  - out/**
+  - resources/icons/**
+  - package.json
+  - '!**/*.map'
+  # Only the Windows build of Sharp ships. Other platforms' binaries can be present in node_modules
+  # when the project is installed or packaged on a different machine; they must never reach the installer.
+  - '!**/node_modules/@img/sharp-linux*/**'
+  - '!**/node_modules/@img/sharp-libvips-linux*/**'
+  - '!**/node_modules/@img/sharp-darwin*/**'
+  - '!**/node_modules/@img/sharp-libvips-darwin*/**'
+  - '!**/node_modules/@img/sharp-wasm32/**'
+
+asar: true
+# Sharp ships native libraries that cannot be loaded from inside the asar archive.
+asarUnpack:
+  - '**/node_modules/sharp/**'
+  - '**/node_modules/@img/**'
+
+# better-sqlite3 is gone and Sharp uses prebuilt N-API binaries, so nothing is rebuilt here.
+npmRebuild: false
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.png
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Visionary
+  # Uninstalling must not silently delete the user's local screenshots and settings.
+  deleteAppDataOnUninstall: false
+
+publish: null

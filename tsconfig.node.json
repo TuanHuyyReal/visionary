@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "strict": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "paths": { "@shared/*": ["./shared/*"] }
+  },
+  "include": [
+    "electron/**/*",
+    "shared/**/*",
+    "electron.vite.config.ts",
+    "drizzle.config.ts",
+    "vitest.config.mts",
+    "tests/main/**/*",
+    "tests/shared/**/*"
+  ]
+}

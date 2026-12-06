@@ -1,0 +1,290 @@
+@import 'tailwindcss';
+
+/* Colour tokens. Dark is the default; light follows the OS (or the Settings choice, which the main
+   process applies through nativeTheme so prefers-color-scheme reflects it). */
+:root {
+  color-scheme: dark;
+  --bg: #16171b;
+  --surface: #1c1d23;
+  --raised: #23242c;
+  --line: rgba(255, 255, 255, 0.075);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --ink: #ececf1;
+  --dim: #a3a3b0;
+  --faint: #70707d;
+  --accent: #8f8bff;
+  --accent-ink: #11111a;
+  --danger: #ff7b86;
+  --ok: #5fd39a;
+  --warn: #f2c15b;
+  --code-bg: #121317;
+  --hl-keyword: #c6a0ff;
+  --hl-string: #9fdc9a;
+  --hl-number: #f2b27a;
+  --hl-comment: #6c6f7e;
+  --hl-title: #7cc4ff;
+  --hl-attr: #f0d18a;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f4f4f7;
+    --surface: #ffffff;
+    --raised: #ececf2;
+    --line: rgba(20, 20, 40, 0.1);
+    --line-strong: rgba(20, 20, 40, 0.2);
+    --ink: #1a1a22;
+    --dim: #565665;
+    --faint: #8b8b99;
+    --accent: #5b55e8;
+    --accent-ink: #ffffff;
+    --danger: #d1344a;
+    --ok: #198754;
+    --warn: #9a6a00;
+    --code-bg: #f0f0f5;
+    --hl-keyword: #7a3fd1;
+    --hl-string: #1c7a3c;
+    --hl-number: #b4531a;
+    --hl-comment: #8a8c99;
+    --hl-title: #1a62b8;
+    --hl-attr: #8a6500;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-code: var(--code-bg);
+  --font-sans: 'Inter Variable', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Code', 'Cascadia Mono', Consolas, ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    /* This is an application, not a page: only message text and inputs are selectable. */
+    user-select: none;
+  }
+
+  /* The capture overlay must let the screenshot show through. */
+  html.overlay,
+  html.overlay body {
+    background: transparent;
+    cursor: crosshair;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 8px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--faint);
+    background-clip: content-box;
+    border: 3px solid transparent;
+  }
+}
+
+@layer components {
+  .selectable,
+  input,
+  textarea {
+    user-select: text;
+  }
+
+  .drag {
+    -webkit-app-region: drag;
+  }
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  /* Rendered Markdown */
+  .prose-msg > :first-child {
+    margin-top: 0;
+  }
+  .prose-msg > :last-child {
+    margin-bottom: 0;
+  }
+  .prose-msg p,
+  .prose-msg ul,
+  .prose-msg ol,
+  .prose-msg blockquote,
+  .prose-msg table {
+    margin: 0.6em 0;
+  }
+  .prose-msg ul {
+    list-style: disc;
+    padding-left: 1.3em;
+  }
+  .prose-msg ol {
+    list-style: decimal;
+    padding-left: 1.4em;
+  }
+  .prose-msg li {
+    margin: 0.2em 0;
+  }
+  .prose-msg h1,
+  .prose-msg h2,
+  .prose-msg h3,
+  .prose-msg h4 {
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 1em 0 0.4em;
+  }
+  .prose-msg h1 {
+    font-size: 1.25em;
+  }
+  .prose-msg h2 {
+    font-size: 1.12em;
+  }
+  .prose-msg h3,
+  .prose-msg h4 {
+    font-size: 1em;
+  }
+  .prose-msg a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose-msg blockquote {
+    border-left: 2px solid var(--line-strong);
+    padding-left: 0.9em;
+    color: var(--dim);
+  }
+  .prose-msg :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    background: var(--raised);
+    border-radius: 4px;
+    padding: 0.1em 0.38em;
+  }
+  .prose-msg table {
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+  }
+  .prose-msg th,
+  .prose-msg td {
+    border: 1px solid var(--line-strong);
+    padding: 0.3em 0.65em;
+    text-align: left;
+  }
+  .prose-msg th {
+    background: var(--raised);
+    font-weight: 600;
+  }
+  .prose-msg hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 1em 0;
+  }
+
+  /* Syntax highlighting (highlight.js token classes) */
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-literal,
+  .hljs-built_in,
+  .hljs-type {
+    color: var(--hl-keyword);
+  }
+  .hljs-string,
+  .hljs-regexp,
+  .hljs-addition {
+    color: var(--hl-string);
+  }
+  .hljs-number,
+  .hljs-symbol,
+  .hljs-bullet {
+    color: var(--hl-number);
+  }
+  .hljs-comment,
+  .hljs-quote,
+  .hljs-meta {
+    color: var(--hl-comment);
+    font-style: italic;
+  }
+  .hljs-title,
+  .hljs-section,
+  .hljs-function .hljs-title {
+    color: var(--hl-title);
+  }
+  .hljs-attr,
+  .hljs-attribute,
+  .hljs-variable,
+  .hljs-property {
+    color: var(--hl-attr);
+  }
+  .hljs-deletion {
+    color: var(--danger);
+  }
+
+  @keyframes caret {
+    0%,
+    45% {
+      opacity: 1;
+    }
+    55%,
+    100% {
+      opacity: 0;
+    }
+  }
+  .caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: var(--accent);
+    border-radius: 1px;
+    animation: caret 1s steps(1) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caret {
+      animation: none;
+    }
+  }
+}
